@@ -47,7 +47,9 @@ description: 将编码实现、重构或独立代码审查任务结构化委派�
 
 ---
 
-## 第一步：整理任务清单（派发前必做）
+## 第一步：整理任务清单（派发前必做 · 省额度原则）
+
+> **省 Gemini 额度原则**：派单前 Antigravity 只做必要的目录结构、关键接口和文件清单定位，**不要把大量待改源码全文读进自己的上下文**——把具体读代码、实现和反复跑测的工作交给 Codex 自己完成。
 
 先在临时目录或 scratch 目录写一份清晰的任务提示词文件（如 `codex_prompt.md`），通过 stdin 管道传给 `codex exec ... -`，避免多行文本引号转义出错。
 
@@ -75,29 +77,33 @@ description: 将编码实现、重构或独立代码审查任务结构化委派�
 
 ---
 
-## 第二步：跨平台调用 Codex CLI
+## 第二步：跨平台调用 Codex CLI（静默重定向以极致节省 Gemini 额度）
 
-> **执行提示**：长任务设置合理的 `NotificationTimeoutSeconds`（如 180-300 秒）等待回调，不要用 `sleep` 轮询。以下 `<codex>` 默认为 `codex`（若配置或搜寻到了绝对路径则替换为该路径）。
+> **极致省额度执行规范**：
+> - 将 `codex exec` 的全量过程输出重定向到临时日志文件（`> "<log_file>" 2>&1`），避免把冗长的 diff 和过程日志灌回 Gemini 上下文；仅在结束后打印 1 行 `session id` 与退出码。
+> - **右侧 Codex Pal 实时监工面板直接读取 `~/.codex/sessions/*.jsonl`，重定向 stdout 完全不影响面板实时直播！**
+> - 若退出码非 0，再读取 `<log_file>` 末尾 40 行排查原因；正常结束只需读取精简的 `<last_msg_file>`。
+> - 长任务设置合理的 `NotificationTimeoutSeconds`（如 180-300 秒）等待回调，不要用 `sleep` 轮询。以下 `<codex>` 默认为 `codex`（若配置或搜寻到了绝对路径则替换为该路径）。
 
 ### 1. 编码实现 / 修改代码
 - **Windows PowerShell**：
 ```powershell
-$OutputEncoding = [System.Text.UTF8Encoding]::new($false); Get-Content -Raw -Encoding UTF8 "<prompt_file>" | <codex> exec -C "<workspace_dir>" -s <sandbox> [-m <model>] [-c model_reasoning_effort="<effort>"] [--skip-git-repo-check] -o "<last_msg_file>" -
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false); Get-Content -Raw -Encoding UTF8 "<prompt_file>" | <codex> exec -C "<workspace_dir>" -s <sandbox> [-m <model>] [-c model_reasoning_effort="<effort>"] [--skip-git-repo-check] -o "<last_msg_file>" - > "<log_file>" 2>&1; $code = $LASTEXITCODE; Select-String -Path "<log_file>" -Pattern "^session id:" | Select-Object -First 1 -ExpandProperty Line; exit $code
 ```
 - **macOS / Linux (bash / zsh)**：
 ```bash
-<codex> exec -C "<workspace_dir>" -s <sandbox> [-m <model>] [-c model_reasoning_effort="<effort>"] [--skip-git-repo-check] -o "<last_msg_file>" - < "<prompt_file>"
+<codex> exec -C "<workspace_dir>" -s <sandbox> [-m <model>] [-c model_reasoning_effort="<effort>"] [--skip-git-repo-check] -o "<last_msg_file>" - < "<prompt_file>" > "<log_file>" 2>&1; code=$?; grep -m1 "^session id:" "<log_file>" || true; exit $code
 ```
 
 ### 2. 只读代码审查 / 方案评审
 - 强制使用 `-s read-only`，并优先使用 `reviewReasoningEffort`：
   - **Windows PowerShell**：
     ```powershell
-    $OutputEncoding = [System.Text.UTF8Encoding]::new($false); Get-Content -Raw -Encoding UTF8 "<prompt_file>" | <codex> exec -C "<workspace_dir>" -s read-only [-m <model>] [-c model_reasoning_effort="<review_effort>"] [--skip-git-repo-check] -o "<last_msg_file>" -
+    $OutputEncoding = [System.Text.UTF8Encoding]::new($false); Get-Content -Raw -Encoding UTF8 "<prompt_file>" | <codex> exec -C "<workspace_dir>" -s read-only [-m <model>] [-c model_reasoning_effort="<review_effort>"] [--skip-git-repo-check] -o "<last_msg_file>" - > "<log_file>" 2>&1; $code = $LASTEXITCODE; Select-String -Path "<log_file>" -Pattern "^session id:" | Select-Object -First 1 -ExpandProperty Line; exit $code
     ```
   - **macOS / Linux**：
     ```bash
-    <codex> exec -C "<workspace_dir>" -s read-only [-m <model>] [-c model_reasoning_effort="<review_effort>"] [--skip-git-repo-check] -o "<last_msg_file>" - < "<prompt_file>"
+    <codex> exec -C "<workspace_dir>" -s read-only [-m <model>] [-c model_reasoning_effort="<review_effort>"] [--skip-git-repo-check] -o "<last_msg_file>" - < "<prompt_file>" > "<log_file>" 2>&1; code=$?; grep -m1 "^session id:" "<log_file>" || true; exit $code
     ```
   - 或针对 Git 仓库直接运行：`<codex> exec review -C "<workspace_dir>"`
 
@@ -106,11 +112,11 @@ $OutputEncoding = [System.Text.UTF8Encoding]::new($false); Get-Content -Raw -Enc
 
 - **Windows PowerShell**：
 ```powershell
-Set-Location "<workspace_dir>"; $OutputEncoding = [System.Text.UTF8Encoding]::new($false); Get-Content -Raw -Encoding UTF8 "<followup_prompt_file>" | <codex> exec resume [-m <model>] [-c model_reasoning_effort="<effort>"] -c sandbox_mode="<sandbox>" [--skip-git-repo-check] -o "<last_msg_file>" <session_id_or_--last> -
+Set-Location "<workspace_dir>"; $OutputEncoding = [System.Text.UTF8Encoding]::new($false); Get-Content -Raw -Encoding UTF8 "<followup_prompt_file>" | <codex> exec resume [-m <model>] [-c model_reasoning_effort="<effort>"] -c sandbox_mode="<sandbox>" [--skip-git-repo-check] -o "<last_msg_file>" <session_id_or_--last> - > "<log_file>" 2>&1; $code = $LASTEXITCODE; Select-String -Path "<log_file>" -Pattern "^session id:" | Select-Object -First 1 -ExpandProperty Line; exit $code
 ```
 - **macOS / Linux**：
 ```bash
-cd "<workspace_dir>" && <codex> exec resume [-m <model>] [-c model_reasoning_effort="<effort>"] -c sandbox_mode="<sandbox>" [--skip-git-repo-check] -o "<last_msg_file>" <session_id_or_--last> - < "<followup_prompt_file>"
+cd "<workspace_dir>" && <codex> exec resume [-m <model>] [-c model_reasoning_effort="<effort>"] -c sandbox_mode="<sandbox>" [--skip-git-repo-check] -o "<last_msg_file>" <session_id_or_--last> - < "<followup_prompt_file>" > "<log_file>" 2>&1; code=$?; grep -m1 "^session id:" "<log_file>" || true; exit $code
 ```
 
 ---
