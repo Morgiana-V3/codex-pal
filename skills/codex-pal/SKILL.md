@@ -1,6 +1,6 @@
 ---
-name: codex-delegation
-description: 将编码实现、重构或独立代码审查任务结构化委派给本机 Codex CLI 执行，并在完成后由 Antigravity 进行范围核对与结果验收。当用户要求“交给 Codex 做”、“让 Codex 写代码/审查”、“喊帕鲁干活”、“Antigravity 和 Codex 协同”或输入 /codex-delegation 时使用。
+name: codex-pal
+description: 将编码实现、重构或独立代码审查任务结构化委派给本机 Codex CLI 执行，并在完成后由 Antigravity 进行范围核对与结果验收。当用户要求“交给 Codex 做”、“让 Codex 写代码/审查”、“喊帕鲁干活”、“该干活了Codex”、“Antigravity 和 Codex 协同”或输入 /codex-pal 时使用。
 ---
 
 # Codex Pal 协同委派流程（Antigravity -> Codex）

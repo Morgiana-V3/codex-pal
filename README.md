@@ -22,7 +22,7 @@
 
 **Codex Pal** 是一个完全基于 **Antigravity 官方插件与 Sidecar UI 扩展机制** 开发的零依赖本地插件（不修改任何客户端本体文件）：
 
-- **分工明确的协同工作流（`/codex-delegation`）**：由 Antigravity 负责理解需求、调研代码、划定严格文件作用域（`STRICT SCOPE`）、派发任务及独立复测验收；本机 Codex CLI 负责埋头写代码、重构或只读交叉 Review。
+- **分工明确的协同工作流（`/codex-pal`）**：由 Antigravity 负责理解需求、调研代码、划定严格文件作用域（`STRICT SCOPE`）、派发任务及独立复测验收；本机 Codex CLI 负责埋头写代码、重构或只读交叉 Review。
 - **实时监工侧边栏（Codex Pal Sidecar UI）**：
   - 按项目目录自动归类本机 `~/.codex/sessions` 会话，实时增量同步与自动跟随；
   - 完整离线 Markdown 渲染（标题、表格、列表、带一键复制的代码块）、命令输出平滑折叠展开；
@@ -108,7 +108,7 @@ brew install --cask codex
 
 ## 日常使用方式
 
-- **派发编码任务**：直接在 Antigravity 对话中说“把这个功能拆好交给 Codex 实现，只改 `src/foo.ts`”，或输入 `/codex-delegation`；
+- **派发编码任务**：直接在 Antigravity 对话中说“把这个功能拆好交给 Codex 实现，只改 `src/foo.ts`”，或输入 `/codex-pal`；
 - **交叉代码审查**：说“让 Codex 以只读模式 review 一下我当前的改动”；
 - **多轮迭代**：说“继续上一轮 Codex 会话，按评审意见补齐单元测试”；
 - **调整模型与思考强度**：点击 **Codex Pal** 侧栏底部的「派发默认配置」或右上角滑块按钮，即可自由切换目标模型、`low / medium / high / xhigh / ultra` 思考档位以及沙箱模式。
@@ -126,8 +126,8 @@ codex-pal/
 ├── rules/
 │   └── AGENTS.md                   # 双核协同规则
 ├── skills/
-│   └── codex-delegation/
-│       └── SKILL.md                # 跨平台派单、环境预检与验收技能
+│   └── codex-pal/
+│       └── SKILL.md                # /codex-pal 跨平台派单、环境预检与验收技能
 └── sidecars/
     └── codex_monitor/
         ├── sidecar.json            # Sidecar 辅助面板声明
