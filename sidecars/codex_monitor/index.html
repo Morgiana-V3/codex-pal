@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex Pal</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css?v=20261126-9">
+</head>
+<body>
+  <!-- 共享 SVG 渐变定义（供官方 Gemini 图标与鞭影复用） -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <linearGradient id="gemini-official-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#3186FF"/>
+        <stop offset="52%" stop-color="#7B6BFF"/>
+        <stop offset="100%" stop-color="#C86399"/>
+      </linearGradient>
+      <linearGradient id="pal-whip-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6366F1"/>
+        <stop offset="65%" stop-color="#F59E0B"/>
+        <stop offset="100%" stop-color="#EF4444"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div id="app" class="app-shell">
+    <!-- 左侧：项目与会话列表 -->
+    <aside id="sidebar" class="sidebar" aria-label="Codex 会话列表">
+      <div class="brand-header">
+        <div class="brand-combo" title="Codex Pal · 帕鲁，启动！" aria-hidden="true">
+          <svg viewBox="0 0 128 128" width="38" height="38">
+            <g transform="translate(12, 14) scale(1.85)">
+              <path fill="url(#gemini-official-grad)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/>
+            </g>
+            <path class="whip-arc" d="M51 42 C68 17, 97 19, 83 42 C74 56, 60 55, 70 67" fill="none" stroke="url(#pal-whip-grad)" stroke-width="5" stroke-linecap="round"/>
+            <path class="whip-spark" d="M74 60 L79 54 M78 65 L86 64 M73 70 L77 75" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
+            <g transform="translate(61, 61) rotate(10 24 24) scale(2.1)">
+              <path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+            </g>
+            <path d="M37 89 H51 M43 99 H55 M40 108 H49" stroke="currentColor" stroke-opacity="0.38" stroke-width="3.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Codex Pal</div>
+          <div class="brand-sub">该干活了Codex！</div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input id="search-input" class="search-input" type="search" placeholder="搜索对话或项目..." autocomplete="off">
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-chip active" data-filter="all">全部</button>
+        <button type="button" class="filter-chip" data-filter="delegation">协同派单</button>
+        <button type="button" class="filter-chip" data-filter="running">运行中</button>
+      </div>
+
+      <div id="session-tree" class="session-tree" role="tree">
+        <div class="empty-hint">正在扫描本机 Codex 会话...</div>
+      </div>
+
+      <!-- 侧边栏底部：当前派发配置快捷卡片 -->
+      <div class="sidebar-footer">
+        <button type="button" id="sidebar-config-btn" class="config-pill-btn" title="配置派发给 Codex 的模型与思考强度">
+          <span class="config-pill-left">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span class="config-pill-text">
+              <span class="config-pill-label">派发默认配置</span>
+              <span id="sidebar-config-summary" class="config-pill-val">加载中...</span>
+            </span>
+          </span>
+          <span class="config-pill-arrow">›</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 可拖拽分隔线（双击恢复默认宽度） -->
+    <div id="resizer" class="resizer" title="拖动调整宽度，双击恢复默认" aria-hidden="true"></div>
+
+    <!-- 窄屏抽屉遮罩 -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+    <!-- 右侧：实时监控详情流 -->
+    <section class="detail-pane">
+      <header class="detail-header">
+        <div class="detail-header-left">
+          <button type="button" id="toggle-sidebar-btn" class="icon-btn" title="显示或隐藏左侧列表" aria-label="显示或隐藏左侧列表">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M9 4v16"/>
+            </svg>
+          </button>
+          <div class="detail-title-wrap">
+            <h1 id="detail-project" class="detail-project">Codex Monitor</h1>
+            <div id="detail-meta" class="detail-meta">请选择左侧会话查看实时执行流</div>
+          </div>
+        </div>
+
+        <div class="detail-header-right">
+          <span id="sync-badge" class="sync-badge" title="每 1.5 秒自动增量同步">
+            <span class="sync-dot"></span>
+            <span id="sync-text">实时同步</span>
+          </span>
+          <label class="follow-toggle" title="有新输出时自动滚动到底部并跟踪最新活跃协同会话">
+            <input type="checkbox" id="auto-follow" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label">自动跟随</span>
+          </label>
+          <button type="button" id="open-settings-btn" class="icon-btn" title="派发模型与思考强度设置" aria-label="派发设置">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+              <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+              <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+            </svg>
+          </button>
+          <div class="theme-picker-wrap">
+            <button type="button" id="theme-btn" class="icon-btn" title="切换配色主题（5 套精选主题）" aria-label="切换配色主题">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".8" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".8" fill="currentColor"/>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/>
+              </svg>
+            </button>
+            <div id="theme-menu" class="theme-menu" role="menu" aria-label="选择配色主题">
+              <div class="theme-menu-title">配色方案</div>
+              <button type="button" class="theme-option" data-preset="graphite">
+                <span class="theme-swatch" style="background:linear-gradient(135deg,#ffffff 50%,#18181b 50%)"></span>
+                <span class="theme-opt-text"><strong>极简石墨</strong><small>Linear / Vercel 纯净黑白</small></span>
+              </button>
+              <button type="button" class="theme-option" data-preset="obsidian">
+                <span class="theme-swatch" style="background:linear-gradient(135deg,#0e1015 50%,#6366f1 50%)"></span>
+                <span class="theme-opt-text"><strong>暗夜曜石</strong><small>Linear Dark 深邃低噪</small></span>
+              </button>
+              <button type="button" class="theme-option" data-preset="paper">
+                <span class="theme-swatch" style="background:linear-gradient(135deg,#faf8f5 50%,#c26d3a 50%)"></span>
+                <span class="theme-opt-text"><strong>燕麦纸感</strong><small>Claude 柔和暖纸阅读感</small></span>
+              </button>
+              <button type="button" class="theme-option" data-preset="frost">
+                <span class="theme-swatch" style="background:linear-gradient(135deg,#f5f8fc 50%,#2563eb 50%)"></span>
+                <span class="theme-opt-text"><strong>薄雾冰蓝</strong><small>macOS 清透微冷雾面</small></span>
+              </button>
+              <button type="button" class="theme-option" data-preset="tokyo">
+                <span class="theme-swatch" style="background:linear-gradient(135deg,#1a1b26 50%,#7aa2f7 50%)"></span>
+                <span class="theme-opt-text"><strong>东京暗夜</strong><small>Tokyo Night 开发者夜色</small></span>
+              </button>
+            </div>
+          </div>
+          <button type="button" id="refresh-btn" class="icon-btn" title="立即刷新" aria-label="立即刷新">
+            <svg class="refresh-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <path d="M21 3v6h-6"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 本机 Codex 环境引导横幅（未安装 / 未登录时自动出现） -->
+      <div id="env-banner" class="env-banner hidden" role="status"></div>
+
+      <main id="timeline" class="timeline">
+        <div class="empty-state">
+          <div class="empty-state-title">等待 Codex 会话数据</div>
+          <div class="empty-state-desc">在 Antigravity 中派发任务给 Codex，或在本机运行 Codex CLI 时，这里会自动按项目归类并实时呈现派单清单与命令执行流。</div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- 派发配置弹窗 -->
+  <div id="settings-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title" class="modal-title">Codex 派发配置</h2>
+          <div class="modal-sub">Antigravity 每次调用 Codex 协同时自动读取以下设置</div>
+        </div>
+        <button type="button" id="close-settings-btn" class="icon-btn" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label" for="cfg-model-select">目标模型（Model）</label>
+          <div class="model-input-row">
+            <select id="cfg-model-select" class="field-select"></select>
+            <input id="cfg-model-custom" class="field-input" type="text" placeholder="或手动输入自定义模型名...">
+          </div>
+          <div id="cfg-codex-default-hint" class="field-hint"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">编码任务思考强度（Reasoning Effort）</label>
+          <div id="cfg-effort-seg" class="segmented" data-field="reasoningEffort">
+            <button type="button" data-val="">默认</button>
+            <button type="button" data-val="low">low</button>
+            <button type="button" data-val="medium">medium</button>
+            <button type="button" data-val="high">high</button>
+            <button type="button" data-val="xhigh">xhigh</button>
+            <button type="button" data-val="ultra">ultra</button>
+          </div>
+          <div class="field-hint">推荐 <code>high</code>（兼顾质量与速度）；<code>ultra</code> 耗时较长，适合疑难重构。</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">只读审查思考强度（Review Effort）</label>
+          <div id="cfg-review-effort-seg" class="segmented" data-field="reviewReasoningEffort">
+            <button type="button" data-val="">默认</button>
+            <button type="button" data-val="low">low</button>
+            <button type="button" data-val="medium">medium</button>
+            <button type="button" data-val="high">high</button>
+            <button type="button" data-val="xhigh">xhigh</button>
+          </div>
+          <div class="field-hint">代码审查 / 架构评审默认使用此档位，推荐 <code>medium</code> 快速响应。</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="cfg-sandbox">默认执行沙箱（编码任务）</label>
+          <select id="cfg-sandbox" class="field-select">
+            <option value="workspace-write">workspace-write（仅允许读写工作区，推荐）</option>
+            <option value="read-only">read-only（严格只读）</option>
+            <option value="danger-full-access">danger-full-access（完全访问，谨慎）</option>
+          </select>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="cfg-skip-git">
+          <span>允许在非 Git 目录下执行（自动追加 <code>--skip-git-repo-check</code>）</span>
+        </label>
+
+        <div class="field-group">
+          <label class="field-label" for="cfg-codex-path">自定义 Codex 可执行文件路径（可选）</label>
+          <input id="cfg-codex-path" class="field-input" type="text" placeholder="留空则自动搜寻 PATH 及常见安装目录...">
+          <div id="cfg-env-status" class="field-hint"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancel-settings-btn" class="btn-secondary">取消</button>
+        <button type="button" id="save-settings-btn" class="btn-primary">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 轻提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js?v=20261126-9"></script>
+</body>
+</html>

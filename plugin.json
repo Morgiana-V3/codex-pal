@@ -1,0 +1,17 @@
+{
+  "name": "codex-pal",
+  "displayName": "Codex Pal",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/Morgiana-V3/codex-pal",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Morgiana-V3/codex-pal"
+  },
+  "description": "该干活了Codex！Antigravity (Gemini) 规划派单 × 本地 Codex CLI 专注执行协同插件，内置跨平台环境自检、可视化模型/思考强度配置与实时监工面板。",
+  "suggestedPrompts": [
+    "把这项功能拆分后委派给 Codex 实现，并严格限制可修改文件范围",
+    "让 Codex 以只读模式审查当前项目的改动并指出潜在风险",
+    "继续上一轮 Codex 会话，根据评审意见补齐单元测试"
+  ]
+}

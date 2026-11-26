@@ -1,0 +1,6 @@
+{
+  "name": "codex_monitor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Antigravity x Codex realtime monitor sidecar"
+}
